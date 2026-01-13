@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction time test</title>
+</head>
+<body>
+    <h1> REACTION TIME GAME </h1>
+    <p>Click the shapes as quickly as you can!</p>
+    <button id="button" onclick="RandomTime()">Begin</button>
+    <table>
+        <tr>
+            <td>Your time:</td>
+            <td class="bold" id="time"></td>
+        </tr>
+        <tr>
+            <td><div class="hide" id="shape" onclick="printResult()"></div></td>
+        </tr>
+    </table>
+    <script>
+
+        let startTime;
+
+        function RandomTime() {
+            button.classList.add("hide");
+            const randomTime = Math.floor(Math.random() * (5000 - 1000 + 1)) + 1000;
+            const randomShape = Math.floor(Math.random() * 4);
+            setTimeout(() => createShapes(randomShape), randomTime);
+        }
+
+        function createShapes(shapeRnd) {
+            startTime = Date.now();
+
+            if (shapeRnd === 0) {
+                shape.classList.remove("square", "square1", "circle1");
+                shape.classList.add("circle");
+            } else if (shapeRnd === 1) {
+                shape.classList.remove("square1", "circle", "circle1");
+                shape.classList.add("square");
+            } else if (shapeRnd === 2) {
+                shape.classList.remove("square", "circle", "circle1");
+                shape.classList.add("square1");
+            } else {
+                shape.classList.remove("circle", "square", "square1");
+                shape.classList.add("circle1");
+            }
+
+            shape.classList.remove("hide");
+        }
+
+        function printResult() {
+            const endTime = Date.now();
+            const reactionTime = (endTime - startTime) / 1000;
+            shape.classList.add("hide");
+            button.classList.remove("hide");
+            time.textContent = reactionTime + "s";
+        }
+    </script>
+</body>
+</html>
